@@ -1,6 +1,6 @@
 services:
   node_exporter:
-    image: ghcr.io/prometheus/node-exporter:master-distroless@sha256:dc095959fb6ff063d8c59e8f4bfe81eddf6ab334f1875032f50ee6e9fcd16516
+    image: ghcr.io/prometheus/node-exporter:master-distroless@sha256:b57dc089a1407451856e4e02e7b066bff440a3fc087116030ea363ea386ddf22
     container_name: node-exporter
     restart: unless-stopped
     volumes:
