@@ -97,6 +97,12 @@
         name: docker.service
         state: restarted
 
+    - name: Reload sshd
+      ansible.builtin.systemd_service:
+        name: sshd.service
+        state: reloaded
+      become: true
+
     - name: Regenerate GRUB config
       ansible.builtin.command: grub-mkconfig -o /boot/grub/grub.cfg
       become: true

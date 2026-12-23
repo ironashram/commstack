@@ -92,6 +92,19 @@
   notify:
     - Restart Docker
 
+- name: pkg | Disable SSH password authentication
+  ansible.builtin.copy:
+    content: |
+      PasswordAuthentication no
+    dest: /etc/ssh/sshd_config.d/10-disable-password-auth.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/bin/sshd -t -f %s
+  become: true
+  notify:
+    - Reload sshd
+
 - name: pkg | Blacklist qxl in the kernel cmdline
   ansible.builtin.lineinfile:
     path: /etc/default/grub
