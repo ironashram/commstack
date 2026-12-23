@@ -1,11 +1,13 @@
 services:
   readme-stats:
-    image: ghcr.io/ironashram/github-readme-stats:v0.2.1
+    image: ghcr.io/ironashram/github-readme-stats:v0.2.2
     container_name: readme-stats
     restart: unless-stopped
     environment:
       PAT_1: "{{ readme_stats_pat }}"
       PORT: "9000"
+      WHITELIST: "ironashram"
+      GIST_WHITELIST: "none"
     ports:
       - "127.0.0.1:9002:9000"
 
