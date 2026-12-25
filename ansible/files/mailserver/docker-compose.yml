@@ -19,6 +19,8 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - /docker/certbot/certbot_etc:/etc/letsencrypt
     restart: always
+    logging:
+      driver: journald
     stop_grace_period: 1m
     cap_add:
       - NET_ADMIN

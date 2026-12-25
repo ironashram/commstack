@@ -3,6 +3,8 @@ services:
     container_name: haproxy
     image: docker.io/haproxy:3.5.1
     restart: "always"
+    logging:
+      driver: journald
     volumes:
       - /docker/matrix/haproxy_conf:/usr/local/etc/haproxy
       - /docker/certbot/certbot_etc/live/{{ matrix_base_domain }}/fullchain.pem:/usr/local/etc/certs/fullchain.pem:ro
@@ -14,6 +16,8 @@ services:
     container_name: synapse
     image: docker.io/matrixdotorg/synapse:v1.167.1
     restart: unless-stopped
+    logging:
+      driver: journald
     environment:
       - SYNAPSE_CONFIG_PATH=/data/homeserver.yml
     volumes:
@@ -30,6 +34,8 @@ services:
     container_name: synapse-db
     image: docker.io/postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     restart: unless-stopped
+    logging:
+      driver: journald
     environment:
       - POSTGRES_USER={{ matrix_db_user }}
       - POSTGRES_PASSWORD={{ matrix_db_password }}
