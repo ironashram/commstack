@@ -1,6 +1,6 @@
 services:
   mailserver:
-    image: ghcr.io/ironashram/docker-mailserver:edge@sha256:26e67e5301c200e8d8bf2a88ce9618efb8fe1bc5ea242d6b923cfe5b29f2339a
+    image: ghcr.io/ironashram/docker-mailserver:edge@sha256:ce845a1d053355691763585fa8503b0abc88f48576cbbe04b73ed2102f99e88a
     container_name: mailserver
     hostname: "{{ mail_host }}"
     env_file: mailserver.env
