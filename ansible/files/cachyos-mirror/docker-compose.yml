@@ -10,7 +10,7 @@ services:
     volumes:
       - /docker/cachyos-mirror/nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - type: bind
-        source: {{ cachyos_mirror_mount }}/data
+        source: "{{ cachyos_mirror_mount }}/data"
         target: /usr/share/nginx/html
         read_only: true
         bind:
@@ -41,7 +41,7 @@ services:
       - /docker/cachyos-mirror/syncthing.xml:/seed/config.xml:ro
       - /docker/cachyos-mirror/syncthing:/var/syncthing/config
       - type: bind
-        source: {{ cachyos_mirror_mount }}/data
+        source: "{{ cachyos_mirror_mount }}/data"
         target: /var/syncthing/data
         bind:
           create_host_path: false
