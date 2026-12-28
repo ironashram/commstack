@@ -19,6 +19,7 @@
         - mailserver
         - monitoring
         - readme_widgets
+        - cachyos_mirror
       changed_when: false
 
 - name: Configure commstack
@@ -60,6 +61,10 @@
     - name: Configure Readme Widgets
       ansible.builtin.import_tasks: tasks/readme_widgets.yml
       tags: readme_widgets
+
+    - name: Configure CachyOS Mirror
+      ansible.builtin.import_tasks: tasks/cachyos_mirror.yml
+      tags: cachyos_mirror
 
   handlers:
     - name: Flush iptables
@@ -152,3 +157,17 @@
         remove_orphans: true
       when: "'readme_widgets' in ansible_tags"
       listen: "Docker Compose Up"
+
+    - name: Docker Compose Up - CachyOS Mirror
+      community.docker.docker_compose_v2:
+        project_src: /docker/cachyos-mirror
+        state: present
+        recreate: auto
+        remove_orphans: true
+      when: "'cachyos_mirror' in ansible_tags"
+      listen: "Docker Compose Up"
+
+    - name: Restart CachyOS Mirror
+      community.docker.docker_compose_v2:
+        project_src: /docker/cachyos-mirror
+        state: restarted

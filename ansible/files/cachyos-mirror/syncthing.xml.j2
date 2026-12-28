@@ -1,0 +1,28 @@
+<configuration version="52">
+  <folder id="{{ cachyos_mirror_syncthing_folder }}" label="cachyos-mirror" path="/var/syncthing/data"
+          type="receiveonly" rescanIntervalS="3600" fsWatcherEnabled="true"
+          fsWatcherDelayS="10" ignorePerms="true" autoNormalize="true">
+{% for device in cachyos_mirror_syncthing_devices %}
+    <device id="{{ device }}" introducedBy="">
+    </device>
+{% endfor %}
+    <minDiskFree unit="%">1</minDiskFree>
+  </folder>
+{% for device in cachyos_mirror_syncthing_devices %}
+  <device id="{{ device }}" name="cachyos-upstream" compression="metadata">
+    <address>dynamic</address>
+  </device>
+{% endfor %}
+  <gui enabled="false" tls="false">
+    <address>127.0.0.1:8384</address>
+  </gui>
+  <options>
+    <globalAnnounceEnabled>true</globalAnnounceEnabled>
+    <localAnnounceEnabled>false</localAnnounceEnabled>
+    <relaysEnabled>false</relaysEnabled>
+    <urAccepted>-1</urAccepted>
+    <crashReportingEnabled>false</crashReportingEnabled>
+    <autoUpgradeIntervalH>0</autoUpgradeIntervalH>
+    <natEnabled>false</natEnabled>
+  </options>
+</configuration>

@@ -14,6 +14,16 @@ veeam_packages:
   - kernel-modules-hook
   - veeamblksnap-arch-dkms
   - veeam-agent-arch
+# cachyos mirror
+cachyos_mirror_domain: "cachyos-mirror.{{ acme_base_domain }}"
+cachyos_mirror_disk: /dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_903ac547-ee91-4f96-898c-ba05a6b6f1a9
+cachyos_mirror_mount: /srv/cachyos-mirror
+cachyos_mirror_syncthing_folder: ogfcd-hynra
+cachyos_mirror_syncthing_devices:
+  - RPPVJJS-JKRNOQS-ORA7HAP-XDX35QT-QWD5Q6D-6UB7OBG-T3JEF3N-MOH6XA3
+  - TL4QQ6H-GP7ZF3O-VMCQN2X-Y5VPKYD-6VFMPMI-C5LSXQD-DYXAHKE-35XFTQX
+cachyos_mirror_syncthing_cert: "{{ lookup('hashi_vault', 'secret=kv/data/cachyos_mirror:syncthing_cert') }}"
+cachyos_mirror_syncthing_key: "{{ lookup('hashi_vault', 'secret=kv/data/cachyos_mirror:syncthing_key') }}"
 # base packages
 cachyos_mirror_url: https://cachyos-mirror.m1k.cloud
 cachyos_repo_key: F3B607488DB35A47

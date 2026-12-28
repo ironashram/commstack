@@ -1,0 +1,19 @@
+name: Deploy CachyOS Mirror
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'ansible/files/cachyos-mirror/**'
+      - 'ansible/tasks/cachyos_mirror.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/ansible-base.yaml
+    with:
+      tags: cachyos_mirror
+    secrets:
+      VAULT_ADDR: ${{ secrets.VAULT_ADDR }}
+      VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}

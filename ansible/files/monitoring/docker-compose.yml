@@ -12,6 +12,7 @@ services:
       - '--collector.tcpstat'
       - '--collector.processes'
       - '--collector.cgroups'
+      - '--collector.textfile.directory=/host/var/lib/node-exporter'
     pid: host
     security_opt:
       - apparmor=unconfined

@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+import os
+import re
+import sys
+import urllib.request
+
+MIRROR = "{{ cachyos_mirror_domain }}"
+OUTPUT = sys.argv[1] if len(sys.argv) > 1 else "/var/lib/node-exporter/cachyos_mirror.prom"
+UNITS = {"day": 86400, "hour": 3600, "min": 60, "sec": 1}
+
+
+def read_lag():
+    html = urllib.request.urlopen("https://packages.cachyos.org/mirrors", timeout=30).read().decode()
+    position = html.find(MIRROR)
+    if position < 0:
+        return -1
+    match = re.search(r"<span>([^<]+)</span>", html[position : position + 500])
+    if not match:
+        return -1
+    if match.group(1).strip() == "-":
+        return 0
+    parts = re.findall(r"(\d+)\s+(day|hour|min|sec)", match.group(1))
+    return sum(int(value) * UNITS[unit] for value, unit in parts) if parts else -1
+
+
+try:
+    lag = read_lag()
+except OSError as error:
+    print(f"cannot read the mirror list: {error}", file=sys.stderr)
+    lag = -1
+
+temporary = OUTPUT + ".tmp"
+with open(temporary, "w") as handle:
+    handle.write("# TYPE cachyos_mirror_lag_seconds gauge\n")
+    handle.write(f'cachyos_mirror_lag_seconds{% raw %}{{mirror="{MIRROR}"}}{% endraw %} {lag}\n')
+os.replace(temporary, OUTPUT)
